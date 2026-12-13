@@ -1,0 +1,6 @@
+{
+  "name": "KHARCHA",
+  "description": "KHARCHA — Your Money. Your Control. A private, mobile-first personal finance, multi-currency (AED/INR), budget, wallet, and analytics tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

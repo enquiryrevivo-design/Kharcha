@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Theme-aware Custom Scrollbar Tokens (Light Mode) */
+    --scrollbar-track: transparent;
+    --scrollbar-track-hover: rgba(15, 23, 42, 0.035);
+    --scrollbar-thumb: rgba(16, 185, 129, 0.30);
+    --scrollbar-thumb-scrolling: rgba(16, 185, 129, 0.56);
+    --scrollbar-thumb-hover: rgba(16, 185, 129, 0.62);
+    --scrollbar-thumb-active: rgba(5, 150, 105, 0.82);
+    --scrollbar-thumb-border: rgba(255, 255, 255, 0.45);
+    --scrollbar-thumb-hover-border: rgba(5, 150, 105, 0.42);
+    --scrollbar-thumb-active-border: rgba(4, 120, 87, 0.58);
+    --scrollbar-glow: 0 0 10px rgba(16, 185, 129, 0.34);
+    --scrollbar-ff-thumb: rgba(16, 185, 129, 0.38);
+    --scrollbar-ff-track: transparent;
+  }
+
+  .dark {
+    /* Theme-aware Custom Scrollbar Tokens (Dark Glassmorphism Mode) */
+    --scrollbar-track: rgba(9, 11, 14, 0.22);
+    --scrollbar-track-hover: rgba(11, 15, 18, 0.48);
+    --scrollbar-thumb: rgba(16, 185, 129, 0.30);
+    --scrollbar-thumb-scrolling: rgba(52, 211, 153, 0.72);
+    --scrollbar-thumb-hover: rgba(16, 185, 129, 0.64);
+    --scrollbar-thumb-active: rgba(52, 211, 153, 0.88);
+    --scrollbar-thumb-border: rgba(52, 211, 153, 0.22);
+    --scrollbar-thumb-hover-border: rgba(52, 211, 153, 0.48);
+    --scrollbar-thumb-active-border: rgba(110, 231, 183, 0.68);
+    --scrollbar-glow: 0 0 12px rgba(16, 185, 129, 0.50);
+    --scrollbar-ff-thumb: rgba(16, 185, 129, 0.42);
+    --scrollbar-ff-track: rgba(9, 11, 14, 0.18);
+  }
+
+  html.is-scrolling {
+    --scrollbar-thumb: var(--scrollbar-thumb-scrolling);
+    --scrollbar-ff-thumb: var(--scrollbar-thumb-scrolling);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* --- Glassmorphism Surfaces (Light & Dark Dual-Theme) --- */
+.glass-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.76));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px -12px rgba(15, 23, 42, 0.09);
+}
+
+.dark .glass-card {
+  background: linear-gradient(155deg, rgba(23, 29, 37, 0.76), rgba(14, 18, 24, 0.68));
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    0 14px 34px -14px rgba(0, 0, 0, 0.65);
+}
+
+.glass-card-hero {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(236, 253, 245, 0.72));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 14px 36px -12px rgba(16, 185, 129, 0.18);
+}
+
+.dark .glass-card-hero {
+  background: linear-gradient(145deg, rgba(16, 36, 30, 0.66), rgba(13, 18, 23, 0.82));
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 211, 153, 0.16),
+    0 18px 42px -14px rgba(16, 185, 129, 0.22),
+    0 12px 30px -12px rgba(0, 0, 0, 0.7);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 50px -16px rgba(15, 23, 42, 0.14);
+}
+
+.dark .glass-panel {
+  background: rgba(14, 18, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px -16px rgba(0, 0, 0, 0.8);
+}
+
+.glass-subtle {
+  background: rgba(248, 250, 252, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.dark .glass-subtle {
+  background: rgba(10, 14, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Primary emerald CTA glow */
+.btn-emerald-glow {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 22px -6px rgba(16, 185, 129, 0.45);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.btn-emerald-glow:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 28px -6px rgba(16, 185, 129, 0.6);
+}
+
+.btn-emerald-glow:active {
+  transform: scale(0.97);
+}
+
+/* Lightweight GPU-only shimmer for glass skeletons */
+.shimmer-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.07) 45%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(16, 185, 129, 0.07) 55%,
+    transparent 100%
+  );
+  animation: kharcha-shimmer 1.7s infinite ease-in-out;
+}
+
+.dark .shimmer-box::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.08) 45%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(16, 185, 129, 0.08) 55%,
+    transparent 100%
+  );
+}
+
+@keyframes kharcha-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ambient-drift-a {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.05);
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ambient-a {
+  animation: ambient-drift-a 18s ease-in-out infinite;
+}
+
+.animate-ambient-b {
+  animation: ambient-drift-b 24s ease-in-out infinite;
+}
+
+.animate-loader-spin {
+  animation: loader-spin 1.15s linear infinite;
+}
+
+/* Tactile ripple surface */
+.ripple-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-a,
+  .animate-ambient-b,
+  .animate-loader-spin,
+  .shimmer-box::after {
+    animation: none !important;
+  }
+}
+
+/* Mobile & Touch Devices: preserve native smooth vertical scrolling */
+@media (hover: none), (pointer: coarse) {
+  html,
+  body,
+  .overflow-y-auto,
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Desktop / Fine Pointer Devices: slim emerald glassmorphism scrollbar */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-ff-thumb) var(--scrollbar-ff-track);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 9999px;
+    transition: background-color 220ms ease;
+  }
+
+  ::-webkit-scrollbar-track:hover {
+    background: var(--scrollbar-track-hover);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 1px solid var(--scrollbar-thumb-border);
+    background-clip: padding-box;
+    transition:
+      background-color 220ms ease,
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+    border-color: var(--scrollbar-thumb-hover-border);
+    box-shadow: var(--scrollbar-glow);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+    border-color: var(--scrollbar-thumb-active-border);
+    box-shadow: var(--scrollbar-glow);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserRoot": {
+      "title": "UserRoot",
+      "description": "Root user profile document isolated by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User financial settings, currency preferences, exchange rates, and notification flags.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "primaryCurrency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "exchangeRates": { "type": "object" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "monthlyBudget": { "type": "number" },
+        "financialMonthStartDay": { "type": "number" },
+        "dateFormat": { "type": "string", "enum": ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"] },
+        "notifications": { "type": "object" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "primaryCurrency", "exchangeRates", "theme", "monthlyBudget", "financialMonthStartDay", "dateFormat", "notifications", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Personal cash, bank, debit card, credit card, or other wallet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "type": { "type": "string", "enum": ["cash", "bank", "debit", "credit", "other"] },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "openingBalance": { "type": "number" },
+        "creditLimit": { "type": "number" },
+        "color": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "isArchived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "type", "currency", "openingBalance", "color", "isArchived", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editable expense or income category with icon and color.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "type": { "type": "string", "enum": ["expense", "income"] },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "color": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "type", "icon", "color", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction with frozen currency conversion snapshot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["expense", "income", "transfer"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "exchangeRateToAED": { "type": "number" },
+        "amountInAED": { "type": "number" },
+        "primaryCurrencyAtTx": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "exchangeRateToPrimary": { "type": "number" },
+        "amountInPrimary": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "walletId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "toWalletId": { "type": "string", "maxLength": 128 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "debit_card", "credit_card", "bank_transfer", "upi", "other"] },
+        "date": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "timestampMs": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "merchant": { "type": "string", "maxLength": 100 },
+        "recurringId": { "type": "string", "maxLength": 128 },
+        "recurringOccurrenceDate": { "type": "string", "maxLength": 20 },
+        "subscriptionId": { "type": "string", "maxLength": 128 },
+        "subscriptionBillingPeriod": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "amount", "currency", "exchangeRateToAED", "amountInAED", "primaryCurrencyAtTx", "exchangeRateToPrimary", "amountInPrimary", "categoryId", "categoryName", "walletId", "paymentMethod", "date", "timestampMs", "description", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly overall, weekly overall, or category-specific spending budget.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scope": { "type": "string", "enum": ["monthly_overall", "weekly_overall", "category"] },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 60 },
+        "period": { "type": "string", "enum": ["monthly", "weekly"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "scope", "period", "amount", "currency", "createdAt", "updatedAt"]
+    },
+    "RecurringTransaction": {
+      "title": "RecurringTransaction",
+      "description": "Recurring expense or income schedule with duplicate protection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "type": { "type": "string", "enum": ["expense", "income"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "walletId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "debit_card", "credit_card", "bank_transfer", "upi", "other"] },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly", "yearly"] },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "nextDueDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "lastGeneratedDate": { "type": "string", "maxLength": 20 },
+        "merchant": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "type", "amount", "currency", "categoryId", "categoryName", "walletId", "paymentMethod", "frequency", "startDate", "nextDueDate", "isActive", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Personal savings goal with target amount, current saved amount, and target date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "targetDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "color": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "targetAmount", "currentAmount", "currency", "targetDate", "category", "color", "createdAt", "updatedAt"]
+    },
+    "DisplayCard": {
+      "title": "DisplayCard",
+      "description": "Digital card metadata isolated by Firebase UID. Never stores full card numbers or CVV.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nickname": { "type": "string", "maxLength": 40 },
+        "cardholderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cardType": { "type": "string", "enum": ["debit", "credit", "prepaid"] },
+        "network": { "type": "string", "enum": ["visa", "mastercard", "rupay", "other"] },
+        "lastFourDigits": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "expiryMonth": { "type": "number" },
+        "expiryYear": { "type": "number" },
+        "accentTheme": { "type": "string", "enum": ["emerald", "obsidian", "cobalt", "gold"] },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "cardholderName", "cardType", "network", "lastFourDigits", "expiryMonth", "expiryYear", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Personal recurring subscription record isolated by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["streaming", "music", "mobile_internet", "software", "cloud_storage", "ai_services", "gym_fitness", "entertainment", "memberships", "other"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "billingFrequency": { "type": "string", "enum": ["weekly", "monthly", "quarterly", "half_yearly", "yearly", "custom"] },
+        "billingInterval": { "type": "object" },
+        "nextBillingDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "debit_card", "credit_card", "bank_transfer", "upi", "other"] },
+        "walletId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "cardId": { "type": "string", "maxLength": 128 },
+        "paymentNickname": { "type": "string", "maxLength": 60 },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "reminderSettings": { "type": "object" },
+        "status": { "type": "string", "enum": ["active", "paused", "cancelled"] },
+        "cancellationDate": { "type": "string", "maxLength": 20 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "cancellationNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "provider", "category", "amount", "currency", "billingFrequency", "billingInterval", "nextBillingDate", "paymentMethod", "walletId", "reminderSettings", "status", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPayment": {
+      "title": "SubscriptionPayment",
+      "description": "Confirmed billing payment record linked to a subscription and an expense transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subscriptionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subscriptionName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "billingPeriod": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "paidDate": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "paidAtMs": { "type": "number" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "exchangeRateToAED": { "type": "number" },
+        "amountInAED": { "type": "number" },
+        "primaryCurrencyAtTx": { "type": "string", "enum": ["AED", "INR", "USD", "EUR", "GBP"] },
+        "exchangeRateToPrimary": { "type": "number" },
+        "amountInPrimary": { "type": "number" },
+        "walletId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "debit_card", "credit_card", "bank_transfer", "upi", "other"] },
+        "paymentNickname": { "type": "string", "maxLength": 60 },
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["paid"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "subscriptionId", "subscriptionName", "provider", "billingPeriod", "paidDate", "paidAtMs", "amount", "currency", "exchangeRateToAED", "amountInAED", "primaryCurrencyAtTx", "exchangeRateToPrimary", "amountInPrimary", "walletId", "paymentMethod", "transactionId", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserRoot" },
+      "description": "Private user profile isolated to the authenticated UID."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User preferences, currency defaults, and exchange rates."
+    },
+    "/users/{userId}/wallets/{walletId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "User wallets (cash, bank, debit, credit, other)."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "User custom and default expense/income categories."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User expense, income, and wallet transfer records."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "Monthly, weekly, and category spending budgets."
+    },
+    "/users/{userId}/recurringTransactions/{recId}": {
+      "schema": { "$ref": "#/entities/RecurringTransaction" },
+      "description": "Recurring expense and income schedules."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Personal savings goals and contribution tracking."
+    },
+    "/users/{userId}/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/DisplayCard" },
+      "description": "Digital wallet card metadata (masked last 4 digits, network, expiry, nickname)."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User recurring subscriptions, billing intervals, reminders, and cancellation tracking."
+    },
+    "/users/{userId}/subscriptionPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPayment" },
+      "description": "Confirmed subscription renewal payment history linked to expense transactions."
+    }
+  }
+}
