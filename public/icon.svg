@@ -1,7 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#0B0F12"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#10B981" stroke-opacity="0.24" stroke-width="6"/>
-  <path d="M156 128V384" stroke="#F8FAFC" stroke-width="40" stroke-linecap="round"/>
-  <path d="M352 138L216 256L356 374" stroke="#10B981" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="352" cy="138" r="22" fill="#34D399"/>
+  <defs>
+    <linearGradient id="kharcha-stem" x1="96" y1="88" x2="180" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="kharcha-upper" x1="204" y1="256" x2="416" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+    <linearGradient id="kharcha-lower" x1="204" y1="256" x2="416" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0B0F12" />
+  <path d="M96 104C96 95.1634 103.163 88 112 88H170.667V424H112C103.163 424 96 416.837 96 408V104Z" fill="url(#kharcha-stem)" />
+  <path d="M202.667 256L326.4 88H416L292.267 256H202.667Z" fill="url(#kharcha-upper)" />
+  <path d="M202.667 256H292.267L416 424H326.4L202.667 256Z" fill="url(#kharcha-lower)" />
 </svg>

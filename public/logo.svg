@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none">
+  <defs>
+    <linearGradient id="k-logo-stem" x1="9" y1="8" x2="16" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="k-logo-upper" x1="19" y1="24" x2="39" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+    <linearGradient id="k-logo-lower" x1="19" y1="24" x2="39" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+  <path d="M9 9.5C9 8.67157 9.67157 8 10.5 8H16V40H10.5C9.67157 40 9 39.3284 9 38.5V9.5Z" fill="url(#k-logo-stem)" />
+  <path d="M19 24L30.6 8H39L27.4 24H19Z" fill="url(#k-logo-upper)" />
+  <path d="M19 24H27.4L39 40H30.6L19 24Z" fill="url(#k-logo-lower)" />
+  <text x="52" y="32" fill="#F8FAFC" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="2.2">KHARCHA</text>
+</svg>

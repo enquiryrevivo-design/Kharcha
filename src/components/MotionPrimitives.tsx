@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'motion/react';
 import { CurrencyCode } from '../types/finance';
 import { formatMoney } from '../lib/currency';
+import { KharchaMonogram } from './BrandMark';
 
 const EASE_SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -58,49 +59,23 @@ export const InitialAppLoader: React.FC = () => {
         transition={{ duration: 0.4, ease: EASE_SETTLE }}
         className="relative z-10 flex flex-col items-center gap-5"
       >
-        <div className="relative w-24 h-24 flex items-center justify-center">
+        <div className="relative w-20 h-20 flex items-center justify-center">
           {/* Glowing emerald circular ring */}
           <div
             className="animate-loader-spin absolute inset-0 rounded-full"
             style={{
               background:
-                'conic-gradient(from 0deg, transparent 0deg, transparent 210deg, rgba(16,185,129,0.95) 340deg, rgba(52,211,153,1) 360deg)',
+                'conic-gradient(from 0deg, transparent 0deg, transparent 220deg, rgba(16,185,129,0.95) 340deg, rgba(52,211,153,1) 360deg)',
               WebkitMask:
-                'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px))',
-              mask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px))',
-              filter: 'drop-shadow(0 0 12px rgba(16, 185, 129, 0.45))',
+                'radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px))',
+              mask: 'radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px))',
             }}
           />
-          {/* Inner glass emblem */}
-          <div className="w-[78px] h-[78px] rounded-2xl glass-card-hero flex items-center justify-center">
-            <svg viewBox="0 0 40 40" className="w-9 h-9" fill="none" aria-hidden="true">
-              <motion.path
-                d="M12 9V31"
-                stroke="currentColor"
-                className="text-slate-900 dark:text-slate-50"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                initial={reduced ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.55, ease: EASE_SETTLE }}
-              />
-              <motion.path
-                d="M28 10L17 20L28 30"
-                stroke="#10B981"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={reduced ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.65, delay: 0.12, ease: EASE_SETTLE }}
-              />
-              <circle cx="28" cy="10" r="2.3" fill="#34D399" />
-            </svg>
-          </div>
+          <KharchaMonogram animated className="w-10 h-10" />
         </div>
 
-        <div className="text-center space-y-1">
-          <div className="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <div className="text-center space-y-1.5">
+          <div className="font-display text-xl font-extrabold tracking-[0.08em] text-slate-900 dark:text-white">
             KHARCHA
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">

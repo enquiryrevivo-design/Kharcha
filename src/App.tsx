@@ -22,7 +22,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { FinanceProvider, useFinance } from './context/FinanceContext';
 import { NavSection, Transaction, TransactionType } from './types/finance';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { BrandMark, ToastStack } from './components/BrandMark';
+import { BrandMark, KharchaMonogram, ToastStack } from './components/BrandMark';
 import { OfflineBanner, PWAInstallButton } from './components/PWAInstallButton';
 import { LoginScreen } from './components/LoginScreen';
 import { OnboardingWizard } from './components/OnboardingWizard';
@@ -249,8 +249,12 @@ const AppShell: React.FC = () => {
 
         {/* Desktop Glass Header Bar */}
         <div className="hidden lg:flex items-center justify-between px-8 py-4 border-b border-slate-200/70 dark:border-white/[0.06] glass-panel sticky top-0 z-20 rounded-none">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            KHARCHA <span aria-hidden="true">/</span>{' '}
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <KharchaMonogram className="w-4 h-4" />
+            <span className="font-display font-bold tracking-[0.06em] text-slate-700 dark:text-slate-200">
+              KHARCHA
+            </span>
+            <span aria-hidden="true">/</span>
             <span className="text-slate-900 dark:text-white font-semibold">
               {NAV_ITEMS.find((i) => i.id === activeView)?.label ?? activeView}
             </span>
